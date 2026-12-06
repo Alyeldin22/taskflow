@@ -4,6 +4,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    // Needs PostgreSQL: run with `npm run test:integration` (vitest.integration.config.ts).
+    exclude: ['tests/integration-db/**', 'node_modules/**'],
     // env.ts validates at import time, so tests need a complete environment.
     env: {
       NODE_ENV: 'test',
