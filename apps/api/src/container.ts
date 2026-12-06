@@ -1,12 +1,43 @@
 import type { PrismaClient } from '@prisma/client';
+import { env } from './config/env.js';
+import { authenticate } from './middlewares/authenticate.js';
+import { UserRepository } from './modules/users/user.repository.js';
+import { RefreshTokenRepository } from './modules/auth/refresh-token.repository.js';
+import { TokenService } from './modules/auth/token.service.js';
+import { AuthService } from './modules/auth/auth.service.js';
+import { AuthController } from './modules/auth/auth.controller.js';
 
 /**
  * Composition root: the only place where concrete implementations are wired together.
  * Services receive their dependencies through constructors, so they can be unit-tested
  * with in-memory fakes and never import Prisma directly.
  */
-export function buildContainer(_db: PrismaClient) {
-  return {};
+export function buildContainer(db: PrismaClient) {
+  // Repositories
+  const userRepository = new UserRepository(db);
+  const refreshTokenRepository = new RefreshTokenRepository(db);
+
+  // Services
+  const tokenService = new TokenService({
+    accessSecret: env.JWT_ACCESS_SECRET,
+    accessTtl: env.JWT_ACCESS_TTL,
+    refreshTtlDays: env.REFRESH_TOKEN_TTL_DAYS,
+  });
+  const authService = new AuthService(userRepository, refreshTokenRepository, tokenService);
+
+  // HTTP
+  const requireAuth = authenticate(tokenService);
+  const authController = new AuthController(authService, {
+    secure: env.COOKIE_SECURE,
+    maxAgeMs: tokenService.refreshTtlMs,
+  });
+
+  return {
+    requireAuth,
+    controllers: {
+      auth: authController,
+    },
+  };
 }
 
 export type Container = ReturnType<typeof buildContainer>;
