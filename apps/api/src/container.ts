@@ -14,6 +14,9 @@ import { WorkspaceController } from './modules/workspaces/workspace.controller.j
 import { ProjectRepository } from './modules/projects/project.repository.js';
 import { ProjectService } from './modules/projects/project.service.js';
 import { ProjectController } from './modules/projects/project.controller.js';
+import { TaskRepository } from './modules/tasks/task.repository.js';
+import { TaskService } from './modules/tasks/task.service.js';
+import { TaskController } from './modules/tasks/task.controller.js';
 
 /**
  * Composition root: the only place where concrete implementations are wired together.
@@ -27,6 +30,7 @@ export function buildContainer(db: PrismaClient) {
   const membershipRepository = new MembershipRepository(db);
   const workspaceRepository = new WorkspaceRepository(db);
   const projectRepository = new ProjectRepository(db);
+  const taskRepository = new TaskRepository(db);
 
   // Services
   const tokenService = new TokenService({
@@ -43,6 +47,12 @@ export function buildContainer(db: PrismaClient) {
     accessService,
   );
   const projectService = new ProjectService(projectRepository, accessService);
+  const taskService = new TaskService(
+    taskRepository,
+    projectService,
+    membershipRepository,
+    accessService,
+  );
 
   // HTTP
   const requireAuth = authenticate(tokenService);
@@ -57,6 +67,7 @@ export function buildContainer(db: PrismaClient) {
       auth: authController,
       workspaces: new WorkspaceController(workspaceService),
       projects: new ProjectController(projectService),
+      tasks: new TaskController(taskService),
     },
   };
 }

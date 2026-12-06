@@ -6,6 +6,7 @@ import {
   createProjectRouter,
   createWorkspaceProjectsRouter,
 } from './modules/projects/project.routes.js';
+import { createProjectTasksRouter, createTaskRouter } from './modules/tasks/task.routes.js';
 
 /** Assembles all feature routers under /api/v1. */
 export function createApiRouter(c: Container): Router {
@@ -20,7 +21,9 @@ export function createApiRouter(c: Container): Router {
     createWorkspaceProjectsRouter(c.controllers.projects),
   );
   router.use('/workspaces', createWorkspaceRouter(c.controllers.workspaces));
+  router.use('/projects/:projectId/tasks', createProjectTasksRouter(c.controllers.tasks));
   router.use('/projects', createProjectRouter(c.controllers.projects));
+  router.use('/tasks', createTaskRouter(c.controllers.tasks));
 
   return router;
 }
