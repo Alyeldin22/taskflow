@@ -17,6 +17,19 @@ async function main() {
     },
   });
 
+  // Long-running mode (Docker/VM): clean up expired refresh tokens every 6 hours.
+  // On Vercel the same job runs through Vercel Cron instead (see vercel.json).
+  const cleanup = setInterval(
+    () => {
+      container.maintenance
+        .deleteExpiredRefreshTokens()
+        .then((deleted) => logger.info({ deleted }, 'Expired refresh tokens removed'))
+        .catch((err: unknown) => logger.error({ err }, 'Token cleanup failed'));
+    },
+    6 * 60 * 60 * 1000,
+  );
+  cleanup.unref();
+
   const server = createServer(app);
   server.listen(env.PORT, () => {
     logger.info(`🚀 API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
@@ -35,6 +48,7 @@ async function main() {
     }, 10_000);
     forceExit.unref();
 
+    clearInterval(cleanup);
     server.close(async (err) => {
       await prisma.$disconnect();
       if (err) {

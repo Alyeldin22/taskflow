@@ -11,12 +11,15 @@ import {
   createCommentRouter,
   createTaskCommentsRouter,
 } from './modules/comments/comment.routes.js';
+import { createMaintenanceRouter } from './modules/maintenance/maintenance.routes.js';
 
 /** Assembles all feature routers under /api/v1. */
 export function createApiRouter(c: Container): Router {
   const router = Router();
 
   router.use('/auth', createAuthRouter(c.controllers.auth, c.requireAuth));
+
+  router.use('/internal', createMaintenanceRouter(c.maintenance, c.cronSecret));
 
   // Everything below requires a valid access token.
   router.use(c.requireAuth);

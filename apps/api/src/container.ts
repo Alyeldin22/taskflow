@@ -68,6 +68,10 @@ export function buildContainer(db: PrismaClient) {
 
   return {
     requireAuth,
+    cronSecret: env.CRON_SECRET,
+    maintenance: {
+      deleteExpiredRefreshTokens: () => refreshTokenRepository.deleteExpired(),
+    },
     controllers: {
       auth: authController,
       workspaces: new WorkspaceController(workspaceService),
