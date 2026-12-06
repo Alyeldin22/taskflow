@@ -7,6 +7,10 @@ import {
   createWorkspaceProjectsRouter,
 } from './modules/projects/project.routes.js';
 import { createProjectTasksRouter, createTaskRouter } from './modules/tasks/task.routes.js';
+import {
+  createCommentRouter,
+  createTaskCommentsRouter,
+} from './modules/comments/comment.routes.js';
 
 /** Assembles all feature routers under /api/v1. */
 export function createApiRouter(c: Container): Router {
@@ -23,7 +27,9 @@ export function createApiRouter(c: Container): Router {
   router.use('/workspaces', createWorkspaceRouter(c.controllers.workspaces));
   router.use('/projects/:projectId/tasks', createProjectTasksRouter(c.controllers.tasks));
   router.use('/projects', createProjectRouter(c.controllers.projects));
+  router.use('/tasks/:taskId/comments', createTaskCommentsRouter(c.controllers.comments));
   router.use('/tasks', createTaskRouter(c.controllers.tasks));
+  router.use('/comments', createCommentRouter(c.controllers.comments));
 
   return router;
 }
