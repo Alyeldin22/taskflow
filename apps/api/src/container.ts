@@ -6,6 +6,11 @@ import { RefreshTokenRepository } from './modules/auth/refresh-token.repository.
 import { TokenService } from './modules/auth/token.service.js';
 import { AuthService } from './modules/auth/auth.service.js';
 import { AuthController } from './modules/auth/auth.controller.js';
+import { AccessService } from './modules/access/access.service.js';
+import { MembershipRepository } from './modules/workspaces/membership.repository.js';
+import { WorkspaceRepository } from './modules/workspaces/workspace.repository.js';
+import { WorkspaceService } from './modules/workspaces/workspace.service.js';
+import { WorkspaceController } from './modules/workspaces/workspace.controller.js';
 
 /**
  * Composition root: the only place where concrete implementations are wired together.
@@ -16,6 +21,8 @@ export function buildContainer(db: PrismaClient) {
   // Repositories
   const userRepository = new UserRepository(db);
   const refreshTokenRepository = new RefreshTokenRepository(db);
+  const membershipRepository = new MembershipRepository(db);
+  const workspaceRepository = new WorkspaceRepository(db);
 
   // Services
   const tokenService = new TokenService({
@@ -24,6 +31,13 @@ export function buildContainer(db: PrismaClient) {
     refreshTtlDays: env.REFRESH_TOKEN_TTL_DAYS,
   });
   const authService = new AuthService(userRepository, refreshTokenRepository, tokenService);
+  const accessService = new AccessService(membershipRepository);
+  const workspaceService = new WorkspaceService(
+    workspaceRepository,
+    membershipRepository,
+    userRepository,
+    accessService,
+  );
 
   // HTTP
   const requireAuth = authenticate(tokenService);
@@ -36,6 +50,7 @@ export function buildContainer(db: PrismaClient) {
     requireAuth,
     controllers: {
       auth: authController,
+      workspaces: new WorkspaceController(workspaceService),
     },
   };
 }
