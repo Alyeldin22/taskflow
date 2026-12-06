@@ -7,11 +7,11 @@ WORKDIR /app
 
 # ── Install all dependencies (cached unless manifests change) ────────────────
 FROM base AS deps
-COPY package.json package-lock.json* ./
+COPY package.json package-lock.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
-RUN if [ -f package-lock.json ]; then npm ci --ignore-scripts; else npm install --ignore-scripts; fi
+RUN npm ci --ignore-scripts
 
 # ── Build shared contracts + API ─────────────────────────────────────────────
 FROM deps AS build
@@ -22,12 +22,12 @@ RUN npm run build -w @taskflow/shared && npm run build -w @taskflow/api
 
 # ── Production dependencies only ─────────────────────────────────────────────
 FROM base AS prod-deps
-COPY package.json package-lock.json* ./
+COPY package.json package-lock.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 COPY apps/api/prisma apps/api/prisma
-RUN npm install --omit=dev --ignore-scripts -w @taskflow/api -w @taskflow/shared \
+RUN npm ci --omit=dev --ignore-scripts -w @taskflow/api -w @taskflow/shared \
   && npx prisma generate --schema apps/api/prisma/schema.prisma \
   && npm cache clean --force
 
