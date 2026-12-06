@@ -74,7 +74,12 @@ docker compose up --build
 
 Open http://localhost:8080. Migrations run automatically when the API starts.
 
-### Option B: local development with hot reload
+### Option B: deploy to Vercel
+
+One Vercel project serves the React app and runs the API as a serverless function on the same domain.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+### Option C: local development with hot reload
 
 ```bash
 # 1. Install dependencies
@@ -156,6 +161,7 @@ npm test
 
 - **API unit tests** cover services against typed in-memory fakes (no database needed), including refresh-token rotation and reuse detection, role checks and task rules.
 - **API HTTP tests** use Supertest against the real middleware pipeline: envelopes, validation errors, malformed JSON, 404s, async errors and security headers.
+- **API integration tests** (`npm run test:integration -w @taskflow/api`) run full HTTP flows against a real PostgreSQL database: refresh-token reuse detection, role enforcement, concurrent task numbering, cascades. CI runs them against a Postgres service.
 - **Web tests** use Vitest and Testing Library for UI components, route guards, error mapping and board ordering math.
 
 ## Conventions
