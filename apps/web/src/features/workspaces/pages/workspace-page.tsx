@@ -6,6 +6,7 @@ import { EmptyState, ErrorState, Spinner } from '@/components/ui/feedback';
 import { CreateProjectDialog } from '@/features/projects/components/create-project-dialog';
 import { ProjectCard } from '@/features/projects/components/project-card';
 import { useDeleteProject, useProjects } from '@/features/projects/hooks';
+import { MembersPanel } from '../components/members-panel';
 import { useCan, useDeleteWorkspace, useWorkspace } from '../hooks';
 
 export default function WorkspacePage() {
@@ -51,44 +52,50 @@ export default function WorkspacePage() {
         </div>
       </header>
 
-      <section aria-labelledby="projects-heading">
-        <h2 id="projects-heading" className="mb-4 text-sm font-semibold text-slate-700">
-          Projects
-        </h2>
-        {projects.isPending ? (
-          <Spinner />
-        ) : projects.error ? (
-          <ErrorState error={projects.error} onRetry={() => void projects.refetch()} />
-        ) : projects.data.length === 0 ? (
-          <EmptyState
-            icon={<FolderKanban className="h-10 w-10" />}
-            title="No projects yet"
-            description={
-              can.manageProjects
-                ? 'Create a project to start tracking tasks on a board.'
-                : 'An admin needs to create the first project.'
-            }
-            action={
-              can.manageProjects && <Button onClick={() => setCreating(true)}>Create project</Button>
-            }
-          />
-        ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.data.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                canDelete={can.manageProjects}
-                onDelete={() => {
-                  if (window.confirm(`Delete project "${project.name}" and all its tasks?`)) {
-                    deleteProject.mutate(project.id);
-                  }
-                }}
-              />
-            ))}
-          </div>
-        )}
-      </section>
+      <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
+        <section aria-labelledby="projects-heading">
+          <h2 id="projects-heading" className="mb-4 text-sm font-semibold text-slate-700">
+            Projects
+          </h2>
+          {projects.isPending ? (
+            <Spinner />
+          ) : projects.error ? (
+            <ErrorState error={projects.error} onRetry={() => void projects.refetch()} />
+          ) : projects.data.length === 0 ? (
+            <EmptyState
+              icon={<FolderKanban className="h-10 w-10" />}
+              title="No projects yet"
+              description={
+                can.manageProjects
+                  ? 'Create a project to start tracking tasks on a board.'
+                  : 'An admin needs to create the first project.'
+              }
+              action={
+                can.manageProjects && <Button onClick={() => setCreating(true)}>Create project</Button>
+              }
+            />
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {projects.data.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  canDelete={can.manageProjects}
+                  onDelete={() => {
+                    if (window.confirm(`Delete project "${project.name}" and all its tasks?`)) {
+                      deleteProject.mutate(project.id);
+                    }
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <aside>
+          <MembersPanel workspace={ws} />
+        </aside>
+      </div>
 
       <CreateProjectDialog workspaceId={ws.id} open={creating} onClose={() => setCreating(false)} />
     </div>
