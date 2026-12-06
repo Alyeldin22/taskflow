@@ -2,10 +2,10 @@
 
 TaskFlow deploys as **one Vercel project**:
 
-| Path               | Served by                                                        |
-| ------------------ | ---------------------------------------------------------------- |
-| `/`, `/w/...`, ... | React app, static files from `apps/web/dist` (SPA fallback)      |
-| `/api/*`, `/health`| Express API as a Node.js serverless function (`api/index.js`)    |
+| Path                | Served by                                                     |
+| ------------------- | ------------------------------------------------------------- |
+| `/`, `/w/...`, ...  | React app, static files from `apps/web/dist` (SPA fallback)   |
+| `/api/*`, `/health` | Express API as a Node.js serverless function (`api/index.js`) |
 
 Serving both from the same domain matters: the refresh token is an `httpOnly`, `SameSite=Strict`
 cookie, which only works when the browser talks to the API on the same site.
@@ -31,12 +31,12 @@ project for all environments. Neon injects:
 
 **Settings → Environment Variables** (Production and Preview):
 
-| Name                     | Value                                                             |
-| ------------------------ | ----------------------------------------------------------------- |
-| `JWT_ACCESS_SECRET`      | a random string of at least 32 characters (see the command below) |
-| `COOKIE_SECURE`          | `true`                                                            |
-| `CORS_ORIGINS`           | `https://<your-project>.vercel.app`                               |
-| `LOG_LEVEL`              | `info`                                                            |
+| Name                | Value                                                             |
+| ------------------- | ----------------------------------------------------------------- |
+| `JWT_ACCESS_SECRET` | a random string of at least 32 characters (see the command below) |
+| `COOKIE_SECURE`     | `true`                                                            |
+| `CORS_ORIGINS`      | `https://<your-project>.vercel.app`                               |
+| `LOG_LEVEL`         | `info`                                                            |
 
 Generate a secret:
 
