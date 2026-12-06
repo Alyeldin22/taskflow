@@ -31,17 +31,21 @@ export function param(req: Request, name: string): string {
   return value;
 }
 
-export function ok<T>(res: Response, data: T, meta?: PaginationMeta, status = 200) {
+/*
+ * Response helpers return void on purpose: Express 5 types handlers as
+ * `void | Promise<void>`, so controllers can `return ok(...)` without type errors.
+ */
+export function ok<T>(res: Response, data: T, meta?: PaginationMeta, status = 200): void {
   const body: ApiSuccess<T> = meta ? { success: true, data, meta } : { success: true, data };
-  return res.status(status).json(body);
+  res.status(status).json(body);
 }
 
-export function created<T>(res: Response, data: T) {
-  return ok(res, data, undefined, 201);
+export function created<T>(res: Response, data: T): void {
+  ok(res, data, undefined, 201);
 }
 
-export function noContent(res: Response) {
-  return res.status(204).end();
+export function noContent(res: Response): void {
+  res.status(204).end();
 }
 
 export function buildPaginationMeta(page: number, limit: number, total: number): PaginationMeta {
