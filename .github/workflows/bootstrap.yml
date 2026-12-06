@@ -2,6 +2,9 @@ name: Bootstrap (one-off)
 
 on: workflow_dispatch
 
+permissions:
+  contents: write
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -12,8 +15,11 @@ jobs:
           node-version-file: .nvmrc
       - run: npm install
       - run: npm run format
-      - run: git add -A && git diff --cached --binary > bootstrap.patch
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bootstrap
-          path: bootstrap.patch
+      - name: Push generated files to a temporary branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b bootstrap/generated
+          git add -A
+          git commit -m "chore: generated lockfile and formatting"
+          git push -f origin bootstrap/generated
