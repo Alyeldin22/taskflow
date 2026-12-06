@@ -4,6 +4,8 @@ A full-stack project management platform (a small Jira/Linear) built as a **Type
 an Express 5 + Prisma + PostgreSQL REST API and a React 19 + Vite + TanStack Query client, sharing
 one set of validation schemas and types.
 
+**Live demo:** https://taskflow-bice-five.vercel.app
+
 ![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
