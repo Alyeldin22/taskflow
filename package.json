@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "TaskFlow — a full-stack project management platform (Node.js + React)",
+  "description": "TaskFlow \u2014 a full-stack project management platform (Node.js + React)",
   "workspaces": [
     "packages/*",
     "apps/*"
@@ -23,7 +23,8 @@
     "test": "npm run build -w @taskflow/shared && npm run test --workspaces --if-present",
     "db:migrate": "npm run db:migrate -w @taskflow/api",
     "db:seed": "npm run db:seed -w @taskflow/api",
-    "prepare": "husky"
+    "prepare": "husky",
+    "vercel-build": "npm run build -w @taskflow/shared && npm run build -w @taskflow/api && npm run db:deploy:vercel -w @taskflow/api && npm run build -w @taskflow/web"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.0",
