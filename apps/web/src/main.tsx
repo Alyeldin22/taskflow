@@ -1,13 +1,17 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { RouterProvider } from 'react-router';
+import { AppProviders } from './app/providers';
+import { router } from './app/router';
 import './index.css';
 
-function App() {
-  return <h1 className="p-8 text-2xl font-semibold">TaskFlow</h1>;
-}
+const root = document.getElementById('root');
+if (!root) throw new Error('Root element #root not found');
 
-createRoot(document.getElementById('root')!).render(
+createRoot(root).render(
   <StrictMode>
-    <App />
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
   </StrictMode>,
 );
