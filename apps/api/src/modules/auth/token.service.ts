@@ -31,7 +31,11 @@ export class TokenService {
   verifyAccessToken(token: string): { userId: string } {
     try {
       const decoded = jwt.verify(token, this.config.accessSecret, { algorithms: ['HS256'] });
-      if (typeof decoded === 'string' || decoded.type !== 'access' || typeof decoded.sub !== 'string') {
+      if (
+        typeof decoded === 'string' ||
+        decoded.type !== 'access' ||
+        typeof decoded.sub !== 'string'
+      ) {
         throw AppError.unauthorized('Invalid access token');
       }
       return { userId: decoded.sub };

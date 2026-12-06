@@ -41,7 +41,12 @@ function InviteForm({ workspaceId }: { workspaceId: string }) {
         </Select>
       </div>
       {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
-      <Button type="submit" size="sm" loading={addMember.isPending} className="w-full justify-center">
+      <Button
+        type="submit"
+        size="sm"
+        loading={addMember.isPending}
+        className="w-full justify-center"
+      >
         Add member
       </Button>
     </form>
@@ -80,7 +85,10 @@ function MemberRow({
           value={member.role}
           disabled={updateRole.isPending}
           onChange={(e) =>
-            updateRole.mutate({ userId: member.user.id, role: e.target.value as 'ADMIN' | 'MEMBER' })
+            updateRole.mutate({
+              userId: member.user.id,
+              role: e.target.value as 'ADMIN' | 'MEMBER',
+            })
           }
         >
           <option value="MEMBER">Member</option>
@@ -118,7 +126,10 @@ export function MembersPanel({ workspace }: { workspace: WorkspaceDto }) {
       aria-labelledby="members-heading"
       className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
     >
-      <h2 id="members-heading" className="border-b border-slate-100 px-4 py-3 text-sm font-semibold">
+      <h2
+        id="members-heading"
+        className="border-b border-slate-100 px-4 py-3 text-sm font-semibold"
+      >
         Members {members.data && <span className="text-slate-400">· {members.data.length}</span>}
       </h2>
       {can.manageMembers && <InviteForm workspaceId={workspace.id} />}

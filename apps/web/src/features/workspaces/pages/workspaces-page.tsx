@@ -42,10 +42,10 @@ export default function WorkspacesPage() {
             <li key={ws.id}>
               <Link
                 to={`/w/${ws.id}`}
-                className="group block h-full rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-brand-300 hover:shadow-md"
+                className="group hover:border-brand-300 block h-full rounded-2xl border border-slate-200 bg-white p-5 transition hover:shadow-md"
               >
                 <div className="mb-3 flex items-start justify-between gap-2">
-                  <h2 className="font-semibold text-slate-900 group-hover:text-brand-700">
+                  <h2 className="group-hover:text-brand-700 font-semibold text-slate-900">
                     {ws.name}
                   </h2>
                   <Badge tone={ws.role === 'OWNER' ? 'brand' : 'slate'}>{humanize(ws.role)}</Badge>

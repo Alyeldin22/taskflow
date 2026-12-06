@@ -30,7 +30,13 @@ interface TaskDrawerProps {
   onClose: () => void;
 }
 
-export function TaskDrawer({ taskId, projectId, workspaceId, boardTasks, onClose }: TaskDrawerProps) {
+export function TaskDrawer({
+  taskId,
+  projectId,
+  workspaceId,
+  boardTasks,
+  onClose,
+}: TaskDrawerProps) {
   const task = useTask(taskId);
 
   return (
@@ -188,7 +194,11 @@ function TaskEditor({
         />
         {descriptionDirty && (
           <div className="flex justify-end gap-2">
-            <Button variant="ghost" size="sm" onClick={() => setDescription(task.description ?? '')}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setDescription(task.description ?? '')}
+            >
               Cancel
             </Button>
             <Button

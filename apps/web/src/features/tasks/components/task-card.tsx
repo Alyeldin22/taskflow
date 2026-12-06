@@ -53,7 +53,9 @@ function TaskCardComponent({
         aria-label={`${task.identifier}: ${task.title}`}
       >
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className="font-mono text-[11px] font-medium text-slate-400">{task.identifier}</span>
+          <span className="font-mono text-[11px] font-medium text-slate-400">
+            {task.identifier}
+          </span>
           <Badge tone={priority.tone}>{priority.label}</Badge>
         </div>
         <p className="line-clamp-3 text-sm font-medium text-slate-800">{task.title}</p>

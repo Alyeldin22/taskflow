@@ -25,7 +25,7 @@ interface BoardColumnProps {
   onDrop: () => void;
 }
 
-const DropIndicator = () => <li aria-hidden className="h-1 rounded-full bg-brand-500" />;
+const DropIndicator = () => <li aria-hidden className="bg-brand-500 h-1 rounded-full" />;
 
 export function BoardColumn({
   status,
@@ -71,7 +71,7 @@ export function BoardColumn({
       }}
       className={cn(
         'flex w-72 shrink-0 flex-col rounded-2xl bg-slate-100/80 p-3 transition-colors',
-        isTarget && 'bg-brand-50 ring-2 ring-brand-200',
+        isTarget && 'bg-brand-50 ring-brand-200 ring-2',
       )}
     >
       <header className="mb-3 flex items-center justify-between px-1">

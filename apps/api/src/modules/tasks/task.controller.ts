@@ -23,7 +23,10 @@ export class TaskController {
 
   create = async (req: Request, res: Response) => {
     const input = validate(createTaskSchema, req.body);
-    return created(res, await this.tasks.create(currentUserId(req), param(req, 'projectId'), input));
+    return created(
+      res,
+      await this.tasks.create(currentUserId(req), param(req, 'projectId'), input),
+    );
   };
 
   get = async (req: Request, res: Response) => {

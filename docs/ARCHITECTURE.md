@@ -22,13 +22,13 @@ HTTP ─► route ─► controller ─► service ─► repository ─► Pris
                   validate()   AccessService (authorization)
 ```
 
-| Layer          | Responsibility                                                       | Knows about        |
-| -------------- | -------------------------------------------------------------------- | ------------------ |
-| **Routes**     | Map URL + method to a controller method                              | Express            |
+| Layer          | Responsibility                                                        | Knows about          |
+| -------------- | --------------------------------------------------------------------- | -------------------- |
+| **Routes**     | Map URL + method to a controller method                               | Express              |
 | **Controller** | Parse and validate input, call one service method, shape the response | HTTP, shared schemas |
-| **Service**    | Business rules and authorization; HTTP-agnostic                      | Repositories, DTOs |
-| **Repository** | Data access only; the only layer that touches Prisma                 | Prisma             |
-| **Mapper**     | Entity → DTO (for example, `passwordHash` never leaves the API)      | Prisma types, DTOs |
+| **Service**    | Business rules and authorization; HTTP-agnostic                       | Repositories, DTOs   |
+| **Repository** | Data access only; the only layer that touches Prisma                  | Prisma               |
+| **Mapper**     | Entity → DTO (for example, `passwordHash` never leaves the API)       | Prisma types, DTOs   |
 
 Each feature (`auth`, `workspaces`, `projects`, `tasks`, `comments`) is a folder that contains its own
 layers, so a feature can be understood, changed or removed in one place.
@@ -47,14 +47,14 @@ and wires them together through constructors. As a result:
 tasks and comments resolve their workspace (task → project → workspace) and then call it.
 Non-members get **404 instead of 403**, so the API does not reveal which ids exist.
 
-| Action                          | Minimum role        |
-| ------------------------------- | ------------------- |
-| Read workspace, projects, tasks | Member              |
-| Create, edit or move tasks; comment | Member          |
-| Manage projects, invite or remove members | Admin     |
-| Change roles, delete workspace  | Owner               |
-| Delete a task                   | Reporter or Admin   |
-| Delete a comment                | Author or Admin     |
+| Action                                    | Minimum role      |
+| ----------------------------------------- | ----------------- |
+| Read workspace, projects, tasks           | Member            |
+| Create, edit or move tasks; comment       | Member            |
+| Manage projects, invite or remove members | Admin             |
+| Change roles, delete workspace            | Owner             |
+| Delete a task                             | Reporter or Admin |
+| Delete a comment                          | Author or Admin   |
 
 ### Error handling
 
@@ -72,7 +72,7 @@ login ──► access token (JWT, 15 min, kept in memory by the client)
 ```
 
 **Rotation with reuse detection.** Each refresh token works once. `/auth/refresh` revokes the
-presented token and issues a new one in the same *family* (one family per login).
+presented token and issues a new one in the same _family_ (one family per login).
 If a token that was already used is presented again, it was most likely stolen, so the **whole family is
 revoked** and both the attacker and the victim must log in again. Revocation is an atomic conditional
 update (`updateMany where revokedAt is null`), so two concurrent refreshes cannot both succeed.

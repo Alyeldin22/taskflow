@@ -100,16 +100,16 @@ npm run dev
 
 ## Scripts
 
-| Command             | Description                                   |
-| ------------------- | --------------------------------------------- |
-| `npm run dev`       | Shared (watch) + API (tsx watch) + Vite       |
-| `npm run build`     | Production build of all packages              |
-| `npm test`          | Run every test suite                          |
-| `npm run typecheck` | Strict type checking across the monorepo      |
-| `npm run lint`      | ESLint                                        |
-| `npm run format`    | Prettier                                      |
-| `npm run db:migrate`| Create/apply migrations in development        |
-| `npm run db:seed`   | Seed the demo workspace                       |
+| Command              | Description                              |
+| -------------------- | ---------------------------------------- |
+| `npm run dev`        | Shared (watch) + API (tsx watch) + Vite  |
+| `npm run build`      | Production build of all packages         |
+| `npm test`           | Run every test suite                     |
+| `npm run typecheck`  | Strict type checking across the monorepo |
+| `npm run lint`       | ESLint                                   |
+| `npm run format`     | Prettier                                 |
+| `npm run db:migrate` | Create/apply migrations in development   |
+| `npm run db:seed`    | Seed the demo workspace                  |
 
 ## API overview
 
@@ -122,31 +122,31 @@ All endpoints are under `/api/v1`. Responses use one envelope:
 { "success": false, "error": { "code": "VALIDATION_ERROR", "message": "...", "details": { "email": ["Invalid email address"] }, "requestId": "..." } }
 ```
 
-| Method | Path                                  | Auth role      |
-| ------ | ------------------------------------- | -------------- |
-| POST   | `/auth/register`, `/auth/login`       | public         |
-| POST   | `/auth/refresh`, `/auth/logout`       | refresh cookie |
-| GET    | `/auth/me`                            | any user       |
-| GET    | `/workspaces`                         | any user       |
-| POST   | `/workspaces`                         | any user       |
-| GET    | `/workspaces/:id`                     | member         |
-| PATCH  | `/workspaces/:id`                     | admin          |
-| DELETE | `/workspaces/:id`                     | owner          |
-| GET    | `/workspaces/:id/members`             | member         |
-| POST   | `/workspaces/:id/members`             | admin          |
-| PATCH  | `/workspaces/:id/members/:userId`     | owner          |
-| DELETE | `/workspaces/:id/members/:userId`     | admin or self  |
-| GET    | `/workspaces/:id/projects`            | member         |
-| POST   | `/workspaces/:id/projects`            | admin          |
-| GET    | `/projects/:id`                       | member         |
-| PATCH  | `/projects/:id`, DELETE `/projects/:id` | admin        |
-| GET    | `/projects/:id/tasks?status=&priority=&assigneeId=&search=&page=&limit=` | member |
-| POST   | `/projects/:id/tasks`                 | member         |
-| GET    | `/tasks/:id`, PATCH `/tasks/:id`      | member         |
-| PATCH  | `/tasks/:id/move`                     | member         |
-| DELETE | `/tasks/:id`                          | reporter or admin |
-| GET    | `/tasks/:id/comments`, POST `/tasks/:id/comments` | member |
-| DELETE | `/comments/:id`                       | author or admin |
+| Method | Path                                                                     | Auth role         |
+| ------ | ------------------------------------------------------------------------ | ----------------- |
+| POST   | `/auth/register`, `/auth/login`                                          | public            |
+| POST   | `/auth/refresh`, `/auth/logout`                                          | refresh cookie    |
+| GET    | `/auth/me`                                                               | any user          |
+| GET    | `/workspaces`                                                            | any user          |
+| POST   | `/workspaces`                                                            | any user          |
+| GET    | `/workspaces/:id`                                                        | member            |
+| PATCH  | `/workspaces/:id`                                                        | admin             |
+| DELETE | `/workspaces/:id`                                                        | owner             |
+| GET    | `/workspaces/:id/members`                                                | member            |
+| POST   | `/workspaces/:id/members`                                                | admin             |
+| PATCH  | `/workspaces/:id/members/:userId`                                        | owner             |
+| DELETE | `/workspaces/:id/members/:userId`                                        | admin or self     |
+| GET    | `/workspaces/:id/projects`                                               | member            |
+| POST   | `/workspaces/:id/projects`                                               | admin             |
+| GET    | `/projects/:id`                                                          | member            |
+| PATCH  | `/projects/:id`, DELETE `/projects/:id`                                  | admin             |
+| GET    | `/projects/:id/tasks?status=&priority=&assigneeId=&search=&page=&limit=` | member            |
+| POST   | `/projects/:id/tasks`                                                    | member            |
+| GET    | `/tasks/:id`, PATCH `/tasks/:id`                                         | member            |
+| PATCH  | `/tasks/:id/move`                                                        | member            |
+| DELETE | `/tasks/:id`                                                             | reporter or admin |
+| GET    | `/tasks/:id/comments`, POST `/tasks/:id/comments`                        | member            |
+| DELETE | `/comments/:id`                                                          | author or admin   |
 
 ## Testing
 

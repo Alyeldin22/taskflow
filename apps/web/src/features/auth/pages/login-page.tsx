@@ -26,7 +26,7 @@ export default function LoginPage() {
       footer={
         <>
           No account yet?{' '}
-          <Link to="/register" className="font-medium text-brand-600 hover:underline">
+          <Link to="/register" className="text-brand-600 font-medium hover:underline">
             Create one
           </Link>
         </>
@@ -39,11 +39,18 @@ export default function LoginPage() {
           </div>
         )}
         <Field label="Email" error={errors.email?.message}>
-          {(p) => <Input {...p} type="email" autoComplete="email" autoFocus {...register('email')} />}
+          {(p) => (
+            <Input {...p} type="email" autoComplete="email" autoFocus {...register('email')} />
+          )}
         </Field>
         <Field label="Password" error={errors.password?.message}>
           {(p) => (
-            <Input {...p} type="password" autoComplete="current-password" {...register('password')} />
+            <Input
+              {...p}
+              type="password"
+              autoComplete="current-password"
+              {...register('password')}
+            />
           )}
         </Field>
         <Button type="submit" className="w-full justify-center" loading={login.isPending}>

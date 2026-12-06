@@ -84,7 +84,9 @@ async function main() {
     }),
   });
 
-  console.warn(`Seeded workspace "${workspace.name}" — login with demo@taskflow.dev / ${DEMO_PASSWORD}`);
+  console.warn(
+    `Seeded workspace "${workspace.name}" — login with demo@taskflow.dev / ${DEMO_PASSWORD}`,
+  );
 }
 
 main()

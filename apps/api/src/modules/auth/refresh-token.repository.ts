@@ -39,7 +39,9 @@ export class RefreshTokenRepository {
   }
 
   async deleteExpired(before = new Date()): Promise<number> {
-    const { count } = await this.db.refreshToken.deleteMany({ where: { expiresAt: { lt: before } } });
+    const { count } = await this.db.refreshToken.deleteMany({
+      where: { expiresAt: { lt: before } },
+    });
     return count;
   }
 }

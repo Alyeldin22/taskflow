@@ -23,7 +23,11 @@ describe('AuthService', () => {
   beforeEach(() => {
     users = fakeUserRepository();
     refreshTokens = fakeRefreshTokenRepository();
-    tokens = new TokenService({ accessSecret: 's'.repeat(40), accessTtl: '15m', refreshTtlDays: 7 });
+    tokens = new TokenService({
+      accessSecret: 's'.repeat(40),
+      accessTtl: '15m',
+      refreshTtlDays: 7,
+    });
     service = new AuthService(users, refreshTokens, tokens);
     refreshTokens.create.mockResolvedValue(aRefreshToken());
   });
@@ -63,11 +67,17 @@ describe('AuthService', () => {
     it('returns the same error for unknown email and wrong password', async () => {
       users.findByEmail.mockResolvedValueOnce(null);
       const unknown = service.login({ email: 'nobody@example.com', password: 'x' });
-      await expect(unknown).rejects.toMatchObject({ statusCode: 401, message: 'Invalid email or password' });
+      await expect(unknown).rejects.toMatchObject({
+        statusCode: 401,
+        message: 'Invalid email or password',
+      });
 
       users.findByEmail.mockResolvedValueOnce(aUser({ passwordHash: 'hashed:right' }));
       const wrong = service.login({ email: 'aly@example.com', password: 'wrong' });
-      await expect(wrong).rejects.toMatchObject({ statusCode: 401, message: 'Invalid email or password' });
+      await expect(wrong).rejects.toMatchObject({
+        statusCode: 401,
+        message: 'Invalid email or password',
+      });
     });
 
     it('logs in with valid credentials', async () => {

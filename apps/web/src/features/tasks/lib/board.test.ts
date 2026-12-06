@@ -24,7 +24,11 @@ describe('positionBetween', () => {
 
 describe('groupByStatus', () => {
   it('creates every column and sorts by position', () => {
-    const cols = groupByStatus([task('b', 'TODO', 2000), task('a', 'TODO', 1000), task('c', 'DONE', 5)]);
+    const cols = groupByStatus([
+      task('b', 'TODO', 2000),
+      task('a', 'TODO', 1000),
+      task('c', 'DONE', 5),
+    ]);
     expect(cols.TODO.map((t) => t.id)).toEqual(['a', 'b']);
     expect(cols.DONE).toHaveLength(1);
     expect(cols.IN_PROGRESS).toEqual([]);

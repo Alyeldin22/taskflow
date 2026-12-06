@@ -13,10 +13,10 @@ export function AuthLayout({
   footer: ReactNode;
 }) {
   return (
-    <main className="flex min-h-full items-center justify-center bg-gradient-to-br from-brand-50 via-white to-slate-100 px-4 py-12">
+    <main className="from-brand-50 flex min-h-full items-center justify-center bg-gradient-to-br via-white to-slate-100 px-4 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-600/30">
+          <div className="bg-brand-600 shadow-brand-600/30 mb-4 flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-lg">
             <ListChecks className="h-6 w-6" aria-hidden />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>

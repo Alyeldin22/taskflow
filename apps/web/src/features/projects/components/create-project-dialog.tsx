@@ -13,9 +13,11 @@ const COLORS = ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#ec4899'
 /** Suggests a key from the name: "Mobile App" → "MA", "Website" → "WEB". */
 function suggestKey(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
-  const raw =
-    words.length > 1 ? words.map((w) => w[0]).join('') : (words[0] ?? '').slice(0, 3);
-  return raw.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 10);
+  const raw = words.length > 1 ? words.map((w) => w[0]).join('') : (words[0] ?? '').slice(0, 3);
+  return raw
+    .replace(/[^a-z0-9]/gi, '')
+    .toUpperCase()
+    .slice(0, 10);
 }
 
 export function CreateProjectDialog({
@@ -69,19 +71,8 @@ export function CreateProjectDialog({
             />
           )}
         </Field>
-        <Field
-          label="Key"
-          error={errors.key?.message}
-          hint="Prefix for task ids, e.g. WEB-12"
-        >
-          {(p) => (
-            <Input
-              {...p}
-              className="uppercase"
-              maxLength={10}
-              {...register('key')}
-            />
-          )}
+        <Field label="Key" error={errors.key?.message} hint="Prefix for task ids, e.g. WEB-12">
+          {(p) => <Input {...p} className="uppercase" maxLength={10} {...register('key')} />}
         </Field>
         <Field label="Description" error={errors.description?.message} hint="Optional">
           {(p) => <Textarea {...p} rows={2} {...register('description')} />}
