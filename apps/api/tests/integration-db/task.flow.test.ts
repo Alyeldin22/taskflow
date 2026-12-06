@@ -160,10 +160,7 @@ describe('projects, tasks & comments (real database)', () => {
     const task = await createTask(owner, project.id, { title: 'Secret' });
 
     await request(app).get(`/api/v1/tasks/${task.id}`).set(outsider.auth).expect(404);
-    await request(app)
-      .get(`/api/v1/projects/${project.id}/tasks`)
-      .set(outsider.auth)
-      .expect(404);
+    await request(app).get(`/api/v1/projects/${project.id}/tasks`).set(outsider.auth).expect(404);
   });
 
   it('handles comments with author/admin delete rules and counts', async () => {
