@@ -55,8 +55,7 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
     success: false,
     error: {
       code: error.code,
-      message:
-        !appError && !isProduction && err instanceof Error ? err.message : error.message,
+      message: !appError && !isProduction && err instanceof Error ? err.message : error.message,
       ...(error.details ? { details: error.details } : {}),
       ...(requestId ? { requestId } : {}),
     },

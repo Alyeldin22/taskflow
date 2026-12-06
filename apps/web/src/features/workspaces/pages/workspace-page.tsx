@@ -21,7 +21,12 @@ export default function WorkspacePage() {
   const can = useCan(workspace.data?.role);
 
   if (workspace.isPending) return <Spinner />;
-  if (workspace.error) return <div className="p-8"><ErrorState error={workspace.error} /></div>;
+  if (workspace.error)
+    return (
+      <div className="p-8">
+        <ErrorState error={workspace.error} />
+      </div>
+    );
   const ws = workspace.data;
 
   const handleDeleteWorkspace = () => {
@@ -38,7 +43,11 @@ export default function WorkspacePage() {
         </div>
         <div className="flex gap-2">
           {can.deleteWorkspace && (
-            <Button variant="secondary" onClick={handleDeleteWorkspace} loading={deleteWorkspace.isPending}>
+            <Button
+              variant="secondary"
+              onClick={handleDeleteWorkspace}
+              loading={deleteWorkspace.isPending}
+            >
               <Trash2 className="h-4 w-4 text-red-500" aria-hidden />
               Delete
             </Button>
@@ -71,7 +80,9 @@ export default function WorkspacePage() {
                   : 'An admin needs to create the first project.'
               }
               action={
-                can.manageProjects && <Button onClick={() => setCreating(true)}>Create project</Button>
+                can.manageProjects && (
+                  <Button onClick={() => setCreating(true)}>Create project</Button>
+                )
               }
             />
           ) : (

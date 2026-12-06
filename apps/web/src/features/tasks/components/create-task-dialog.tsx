@@ -75,7 +75,9 @@ export function CreateTaskDialog({
     <Dialog open={initialStatus !== null} onClose={close} title="New task">
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <Field label="Title" error={errors.title?.message}>
-          {(p) => <Input {...p} autoFocus placeholder="What needs to be done?" {...register('title')} />}
+          {(p) => (
+            <Input {...p} autoFocus placeholder="What needs to be done?" {...register('title')} />
+          )}
         </Field>
         <Field label="Description" error={errors.description?.message} hint="Optional">
           {(p) => <Textarea {...p} rows={3} {...register('description')} />}

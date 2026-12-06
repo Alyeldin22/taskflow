@@ -6,7 +6,9 @@ export type BoardColumns = Record<TaskStatus, TaskDto[]>;
 
 /** Splits tasks into board columns, each sorted by position. */
 export function groupByStatus(tasks: TaskDto[]): BoardColumns {
-  const columns = Object.fromEntries(TASK_STATUSES.map((s) => [s, [] as TaskDto[]])) as BoardColumns;
+  const columns = Object.fromEntries(
+    TASK_STATUSES.map((s) => [s, [] as TaskDto[]]),
+  ) as BoardColumns;
   for (const task of tasks) columns[task.status].push(task);
   for (const status of TASK_STATUSES) columns[status].sort((a, b) => a.position - b.position);
   return columns;

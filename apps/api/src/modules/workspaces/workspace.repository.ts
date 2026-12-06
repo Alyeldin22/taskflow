@@ -50,10 +50,7 @@ export class WorkspaceRepository {
     });
   }
 
-  update(
-    id: string,
-    data: { name?: string; description?: string },
-  ): Promise<WorkspaceWithCounts> {
+  update(id: string, data: { name?: string; description?: string }): Promise<WorkspaceWithCounts> {
     return this.db.workspace.update({ where: { id }, data, include: withCounts });
   }
 

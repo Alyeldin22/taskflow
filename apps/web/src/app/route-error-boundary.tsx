@@ -17,7 +17,7 @@ export function RouteErrorBoundary() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          className="bg-brand-600 hover:bg-brand-700 rounded-lg px-4 py-2 text-sm font-medium text-white"
         >
           Reload
         </button>

@@ -7,7 +7,7 @@ import { Button } from './button';
 export function Spinner({ className, label = 'Loading' }: { className?: string; label?: string }) {
   return (
     <div role="status" className={cn('flex items-center justify-center p-8', className)}>
-      <Loader2 className="h-6 w-6 animate-spin text-brand-600" aria-hidden />
+      <Loader2 className="text-brand-600 h-6 w-6 animate-spin" aria-hidden />
       <span className="sr-only">{label}</span>
     </div>
   );

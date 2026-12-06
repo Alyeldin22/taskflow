@@ -35,7 +35,12 @@ export function CreateWorkspaceDialog({ open, onClose }: { open: boolean; onClos
   );
 
   return (
-    <Dialog open={open} onClose={close} title="New workspace" description="A home for your team's projects.">
+    <Dialog
+      open={open}
+      onClose={close}
+      title="New workspace"
+      description="A home for your team's projects."
+    >
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <Field label="Name" error={errors.name?.message}>
           {(p) => <Input {...p} placeholder="Acme Inc" autoFocus {...register('name')} />}

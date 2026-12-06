@@ -40,7 +40,11 @@ export class ProjectService {
     return toProjectDto(await this.getAuthorized(userId, projectId));
   }
 
-  async create(userId: string, workspaceId: string, input: CreateProjectInput): Promise<ProjectDto> {
+  async create(
+    userId: string,
+    workspaceId: string,
+    input: CreateProjectInput,
+  ): Promise<ProjectDto> {
     await this.access.requireRole(userId, workspaceId, 'ADMIN');
 
     if (await this.projects.keyExists(workspaceId, input.key)) {

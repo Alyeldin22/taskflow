@@ -46,7 +46,12 @@ export default function BoardPage() {
   );
 
   if (project.isPending) return <Spinner />;
-  if (project.error) return <div className="p-8"><ErrorState error={project.error} /></div>;
+  if (project.error)
+    return (
+      <div className="p-8">
+        <ErrorState error={project.error} />
+      </div>
+    );
 
   return (
     <div className="flex h-full flex-col">
