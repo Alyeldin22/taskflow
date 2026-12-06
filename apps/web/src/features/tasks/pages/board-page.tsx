@@ -7,6 +7,7 @@ import { ErrorState, Spinner } from '@/components/ui/feedback';
 import { useProject } from '@/features/projects/hooks';
 import { Board } from '../components/board';
 import { CreateTaskDialog } from '../components/create-task-dialog';
+import { TaskDrawer } from '../components/task-drawer';
 import { useTasks } from '../hooks';
 
 export default function BoardPage() {
@@ -28,11 +29,21 @@ export default function BoardPage() {
     [setSearchParams],
   );
 
+  const closeTask = useCallback(
+    () =>
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('task');
+        return next;
+      }),
+    [setSearchParams],
+  );
+
   if (project.isPending) return <Spinner />;
   if (project.error) return <div className="p-8"><ErrorState error={project.error} /></div>;
 
   return (
-    <div className="flex h-full flex-col" data-open-task={searchParams.get('task') ?? undefined}>
+    <div className="flex h-full flex-col">
       <header className="flex flex-wrap items-center justify-between gap-4 px-6 pt-6 pb-4 lg:px-8">
         <div className="flex items-center gap-3">
           <span
@@ -73,6 +84,14 @@ export default function BoardPage() {
         workspaceId={workspaceId}
         initialStatus={createIn}
         onClose={() => setCreateIn(null)}
+      />
+
+      <TaskDrawer
+        taskId={searchParams.get('task')}
+        projectId={projectId}
+        workspaceId={workspaceId}
+        boardTasks={tasks.data ?? []}
+        onClose={closeTask}
       />
     </div>
   );
