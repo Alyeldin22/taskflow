@@ -1,4 +1,4 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { ApiSuccess, AuthResponse } from '@taskflow/shared';
 import { useAuthStore } from '@/stores/auth.store';
 
