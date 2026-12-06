@@ -4,7 +4,7 @@ A full-stack project management platform (a small Jira/Linear) built as a **Type
 an Express 5 + Prisma + PostgreSQL REST API and a React 19 + Vite + TanStack Query client, sharing
 one set of validation schemas and types.
 
-**Live demo:** https://taskflow-bice-five.vercel.app
+**Live demo:** https://taskflow-bice-five.vercel.app · **API docs:** https://taskflow-bice-five.vercel.app/api/docs
 
 ![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -120,7 +120,9 @@ npm run dev
 
 ## API overview
 
-All endpoints are under `/api/v1`. Responses use one envelope:
+All endpoints are under `/api/v1`. Interactive documentation (OpenAPI 3.1, generated from the shared Zod schemas) is served at `/api/docs`, and the raw spec at `/api/openapi.json`.
+
+Responses use one envelope:
 
 ```jsonc
 // success

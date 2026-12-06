@@ -7,6 +7,7 @@ import { env } from './config/env.js';
 import { requestLogger } from './middlewares/request-logger.js';
 import { apiLimiter } from './middlewares/rate-limit.js';
 import { errorHandler, notFoundHandler } from './middlewares/error-handler.js';
+import { createDocsRouter } from './docs/docs.routes.js';
 
 export interface AppOptions {
   /** Versioned API router, mounted at /api/v1. */
@@ -56,6 +57,9 @@ export function createApp({ apiRouter, readinessCheck, logRequests = true }: App
       res.status(503).json({ status: 'unavailable' });
     }
   });
+
+  // API documentation: /api/docs (Swagger UI) and /api/openapi.json
+  app.use('/api', createDocsRouter());
 
   app.use('/api/v1', apiLimiter, apiRouter);
 

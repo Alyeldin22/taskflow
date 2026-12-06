@@ -1,5 +1,5 @@
 import { NavLink, useParams } from 'react-router';
-import { FolderKanban, LayoutGrid, ListChecks, Settings2 } from 'lucide-react';
+import { BookOpen, FolderKanban, LayoutGrid, ListChecks, Settings2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useWorkspaces } from '@/features/workspaces/hooks';
 import { useProjects } from '@/features/projects/hooks';
@@ -57,6 +57,18 @@ export function Sidebar() {
           </div>
         )}
       </nav>
+
+      <div className="border-t border-slate-200 p-3">
+        <a
+          href="/api/docs"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+        >
+          <BookOpen className="h-4 w-4" aria-hidden />
+          API docs
+        </a>
+      </div>
     </aside>
   );
 }
