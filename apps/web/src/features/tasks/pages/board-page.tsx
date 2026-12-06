@@ -5,10 +5,13 @@ import type { TaskStatus } from '@taskflow/shared';
 import { Button } from '@/components/ui/button';
 import { ErrorState, Spinner } from '@/components/ui/feedback';
 import { useProject } from '@/features/projects/hooks';
+import { useMembers } from '@/features/workspaces/hooks';
 import { Board } from '../components/board';
+import { BoardFilters } from '../components/board-filters';
 import { CreateTaskDialog } from '../components/create-task-dialog';
 import { TaskDrawer } from '../components/task-drawer';
 import { useTasks } from '../hooks';
+import { useApiFilters, useBoardFilters } from '../use-board-filters';
 
 export default function BoardPage() {
   const { workspaceId = '', projectId = '' } = useParams();
@@ -16,7 +19,10 @@ export default function BoardPage() {
   const [createIn, setCreateIn] = useState<TaskStatus | null>(null);
 
   const project = useProject(projectId);
-  const tasks = useTasks(projectId, {});
+  const members = useMembers(workspaceId);
+  const filters = useBoardFilters();
+  const apiFilters = useApiFilters(filters.state, filters.userId);
+  const tasks = useTasks(projectId, apiFilters);
 
   /** The open task lives in the URL (?task=id), so it can be linked and survives reloads. */
   const openTask = useCallback(
@@ -61,6 +67,14 @@ export default function BoardPage() {
           New task
         </Button>
       </header>
+
+      <BoardFilters
+        state={filters.state}
+        members={members.data}
+        isActive={filters.isActive}
+        onChange={filters.setFilter}
+        onClear={filters.clear}
+      />
 
       <div className="min-h-0 flex-1">
         {tasks.isPending ? (
